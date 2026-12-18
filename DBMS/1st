@@ -1,0 +1,49 @@
+CREATE TABLE student (rollno INT PRIMARY KEY NOT NULL, name VARCHAR(100) NOT NULL, class VARCHAR(50) NOT NULL);
+
+INSERT INTO student VALUES (101, 'mohammad harmain', 'CSE');
+INSERT INTO student VALUES (102, 'muneeb tariq', 'CSE');
+INSERT INTO student VALUES (103, 'inam ul haq', 'CSE');
+INSERT INTO student VALUES (104, 'siyan showkat', 'CSE');
+
+ALTER TABLE student ADD marks INT;
+
+UPDATE student SET marks = 80 WHERE rollno = 101;
+UPDATE student SET marks = 10 WHERE rollno = 102;
+UPDATE student SET marks = 40 WHERE rollno = 103;
+UPDATE student SET marks = 70 WHERE rollno = 104;
+
+ALTER TABLE student ADD address VARCHAR(200);
+
+UPDATE student SET address = fateh kadal' WHERE rollno = 101;
+UPDATE student SET address = 'ganderbal' WHERE rollno = 102;
+UPDATE student SET address = 'hyderpora' WHERE rollno = 103;
+UPDATE student SET address = 'chanpora' WHERE rollno = 104;
+
+INSERT INTO student VALUES (105, 'wilayat', 'CSE', 90, 'rawalpora');
+INSERT INTO student VALUES (106, 'rahat', 'CSE', 40, 'dholakpur');
+INSERT INTO student VALUES (107, 'Kafeel', 'CSE', 80, 'lal chowck');
+INSERT INTO student VALUES (108, 'raju', 'CSE CS', 99, 'habba kadal');
+INSERT INTO student VALUES (109, 'ali', 'CSE', 29, 'chanpora');
+INSERT INTO student VALUES (110, 'mohsin', 'CSE', 100, 'Hyderpora');
+
+SELECT * FROM student;
+
+COMMIT;
+
+========================================================================================================================================================================
+OUTPUT OF SELECT * FROM student; command
+========================================================================================================================================================================
+        ROLL_NO NAME             CLASS         MARKS ADDRESS      
+__________ ______________________ _________________ ________ ____________ 
+         101 mohammad harmain    CSE             80 lal chowk    
+         102 muneeb tariq        CSE             10 lal chowk    
+         103 inam ul haq         CSE             40 lal chowk    
+         104 siyan showkat       CSE             70 lal chowk    
+         105 wilayat             CSE             90 Timbaktu     
+         106 rahat               CSE             40 Timbaktu     
+         107 Kafeel              CSE             80 Timbaktu     
+         108 raju                CSE             99 Timbaktu     
+         109 ali                 CSE             29 Timbaktu     
+         110 mohsin              CSE             100 Hyderpora    
+
+10 rows selected.
