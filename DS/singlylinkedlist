@@ -1,0 +1,268 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+// Structure of a node
+struct Node
+{
+int data;
+struct Node *next;
+};
+
+struct Node *head = NULL;
+
+// 1. Creation
+void create()
+{
+struct Node *newNode, *temp;
+int n, i;
+
+printf("Enter number of nodes: ");
+scanf("%d", &n);
+
+for(i = 0; i < n; i++)
+{
+    newNode = (struct Node*)malloc(sizeof(struct Node));
+
+    printf("Enter data: ");
+    scanf("%d", &newNode->data);
+
+    newNode->next = NULL;
+
+    if(head == NULL)
+    {
+        head = newNode;
+    }
+    else
+    {
+        temp = head;
+        while(temp->next != NULL)
+            temp = temp->next;
+
+        temp->next = newNode;
+    }
+}
+}
+
+// 2. Insertion at beginning
+void insertBeginning()
+{
+struct Node *newNode;
+
+newNode = (struct Node*)malloc(sizeof(struct Node));
+
+printf("Enter data: ");
+scanf("%d", &newNode->data);
+
+newNode->next = head;
+head = newNode;
+}
+
+// Insertion at end
+void insertEnd()
+{
+struct Node *newNode, *temp;
+
+newNode = (struct Node*)malloc(sizeof(struct Node));
+
+printf("Enter data: ");
+scanf("%d", &newNode->data);
+
+newNode->next = NULL;
+
+if(head == NULL)
+{
+    head = newNode;
+    return;
+}
+
+temp = head;
+
+while(temp->next != NULL)
+    temp = temp->next;
+
+temp->next = newNode;
+}
+
+// Insertion at a given position (1-based)
+void insertPosition()
+{
+struct Node *newNode, *temp;
+int pos, i;
+
+printf("Enter position: ");
+scanf("%d", &pos);
+
+if(pos < 1)
+{
+    printf("Invalid position\n");
+    return;
+}
+
+if(pos == 1)
+{
+    insertBeginning();
+    return;
+}
+
+temp = head;
+
+for(i = 1; i < pos - 1 && temp != NULL; i++)
+    temp = temp->next;
+
+if(temp == NULL)
+{
+    printf("Invalid position\n");
+    return;
+}
+
+newNode = (struct Node*)malloc(sizeof(struct Node));
+
+printf("Enter data: ");
+scanf("%d", &newNode->data);
+
+newNode->next = temp->next;
+temp->next = newNode;
+}
+
+// 3. Deletion from beginning
+void deleteBeginning()
+{
+struct Node *temp;
+
+if(head == NULL)
+{
+    printf("List is empty\n");
+    return;
+}
+
+temp = head;
+head = head->next;
+free(temp);
+}
+
+// Deletion from end
+void deleteEnd()
+{
+struct Node *temp;
+
+if(head == NULL)
+{
+    printf("List is empty\n");
+    return;
+}
+
+if(head->next == NULL)
+{
+    free(head);
+    head = NULL;
+    return;
+}
+
+temp = head;
+
+while(temp->next->next != NULL)
+    temp = temp->next;
+
+free(temp->next);
+temp->next = NULL;
+}
+
+// Deletion from a given position (1-based)
+void deletePosition()
+{
+struct Node *temp, *del;
+int pos, i;
+
+printf("Enter position: ");
+scanf("%d", &pos);
+
+if(pos < 1 || head == NULL)
+{
+    printf("Invalid position or empty list\n");
+    return;
+}
+
+if(pos == 1)
+{
+    deleteBeginning();
+    return;
+}
+
+temp = head;
+
+for(i = 1; i < pos - 1 && temp != NULL; i++)
+    temp = temp->next;
+
+if(temp == NULL || temp->next == NULL)
+{
+    printf("Invalid position\n");
+    return;
+}
+
+del = temp->next;
+temp->next = del->next;
+free(del);
+}
+
+// 4. Traversal
+void traverse()
+{
+struct Node *temp;
+
+if(head == NULL)
+{
+    printf("List is empty\n");
+    return;
+}
+
+temp = head;
+
+printf("Linked List: ");
+
+while(temp != NULL)
+{
+    printf("%d -> ", temp->data);
+    temp = temp->next;
+}
+
+printf("NULL\n");
+}
+
+// Main function
+int main()
+{
+int choice;
+
+while(1)
+{
+    printf("\n--- SINGLY LINKED LIST ---\n");
+    printf("1. Creation\n");
+    printf("2. Insertion at Beginning\n");
+    printf("3. Insertion at End\n");
+    printf("4. Insertion at Position\n");
+    printf("5. Deletion from Beginning\n");
+    printf("6. Deletion from End\n");
+    printf("7. Deletion from Position\n");
+    printf("8. Traversal\n");
+    printf("9. Exit\n");
+
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+
+    switch(choice)
+    {
+        case 1: create(); break;
+        case 2: insertBeginning(); break;
+        case 3: insertEnd(); break;
+        case 4: insertPosition(); break;
+        case 5: deleteBeginning(); break;
+        case 6: deleteEnd(); break;
+        case 7: deletePosition(); break;
+        case 8: traverse(); break;
+        case 9: exit(0);
+        default: printf("Invalid choice\n");
+    }
+}
+
+return 0;
+}
