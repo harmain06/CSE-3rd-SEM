@@ -1,0 +1,51 @@
+#include <stdio.h>
+#define MAX 5
+
+int q[MAX], front = -1, rear = -1;
+
+void enqueue(int x)
+{
+    if(rear == MAX-1)
+        printf("Overflow");
+    else
+    {
+        if(front == -1) front = 0;
+        q[++rear] = x;
+    }
+}
+
+void dequeue()
+{
+    if(front == -1 || front > rear)
+        printf("Underflow");
+    else
+        printf("Deleted: %d", q[front++]);
+}
+
+void peek()
+{
+    if(front == -1 || front > rear)
+        printf("Empty");
+    else
+        printf("%d", q[front]);
+}
+
+void display()
+{
+    int i;
+    for(i=front; i<=rear; i++)
+        printf("%d ", q[i]);
+}
+
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    display();
+    dequeue();
+    peek();
+
+    return 0;
+}
